@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ایڈمن ڈیش بورڈ | اتحاد ٹاؤن</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f5;color:#17332f;font-family:Arial,sans-serif;line-height:1.7}
+header{background:#075b50;color:white;padding:22px 15px;text-align:center}
+header h1{margin:0;font-size:23px}
+main{max-width:850px;margin:20px auto;padding:0 12px}
+.card{background:white;padding:17px;border-radius:12px;margin-bottom:17px;box-shadow:0 2px 12px #0001}
+h2{font-size:19px;margin:0 0 12px}
+label{display:block;font-weight:bold;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd7d4;border-radius:8px;font-size:16px}
+textarea{min-height:85px}
+button{border:0;border-radius:8px;padding:12px;background:#087565;color:white;font-size:15px;font-weight:bold;cursor:pointer}
+.wide{width:100%;margin-top:12px}
+.secondary{background:#e4eeeb;color:#075b50}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>*{flex:1;min-width:120px}
+.item{border:1px solid #dce5e2;border-radius:9px;padding:13px;margin:12px 0}
+.item p{margin:4px 0}
+.small{font-size:13px;color:#65736f}
+.result{padding:12px;background:#eaf4f1;border-radius:8px;margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+<h1>اتحاد ٹاؤن عوامی مدد مرکز</h1>
+<p>ایڈمن ڈیش بورڈ</p>
+</header>
+<main>
+
+<section class="card" id="login">
+<h2>ایڈمن لاگ اِن</h2>
+<p class="small">اپنا ADMIN_TOKEN درج کریں۔ یہ صرف اس سیشن میں استعمال ہوگا۔</p>
+<label>ایڈمن ٹوکن</label>
+<input id="token" type="password" autocomplete="off" placeholder="اپنا خفیہ ٹوکن">
+<button class="wide" onclick="login()">محفوظ طریقے سے لاگ اِن کریں</button>
+<div id="loginMsg" class="result hidden"></div>
+</section>
+
+<section class="card hidden" id="dashboard">
+<div class="row">
+<h2 style="flex:2">موصولہ شکایات</h2>
+<button class="secondary" onclick="loadComplaints()">تازہ کریں</button>
+</div>
+<label>اسٹیٹس کے مطابق فلٹر</label>
+<select id="filter" onchange="loadComplaints()">
+<option value="">تمام شکایات</option>
+<option value="pending">زیرِ انتظار</option>
+<option value="in_progress">کارروائی جاری</option>
+<option value="resolved">حل ہوگئی</option>
+<option value="rejected">مسترد</option>
+</select>
+<div id="complaints">شکایات لوڈ ہو رہی ہیں...</div>
+</section>
+
+<section class="card hidden" id="updateBox">
+<h2>شکایت کی کارروائی اپ ڈیٹ کریں</h2>
+<label>ٹریکنگ نمبر</label>
+<input id="code" readonly>
+<label>نیا اسٹیٹس</label>
+<select id="status">
+<option value="pending">زیرِ انتظار</option>
+<option value="in_progress">کارروائی جاری</option>
+<option value="resolved">حل ہوگئی</option>
+<option value="rejected">مسترد</option>
+</select>
+<label>متعلقہ ادارے کا نام</label>
+<input id="authority" placeholder="مثلاً K-Electric / SSGC / واٹر کارپوریشن">
+<label>ادارے کا شکایت نمبر</label>
+<input id="reference" placeholder="حوالہ نمبر">
+<label>کارروائی کی تفصیل</label>
+<textarea id="note" maxlength="1500" placeholder="کیا کارروائی ہوئی؟"></textarea>
+<label><input type="checkbox" id="public" checked style="width:auto"> یہ اپ ڈیٹ عوام کو دکھائیں</label>
+<button class="wide" onclick="saveUpdate()">اپ ڈیٹ محفوظ کریں</button>
+<div id="updateMsg" class="result hidden"></div>
+</section>
+
+<button class="wide secondary hidden" id="logout" onclick="logout()">لاگ آؤٹ</button>
+</main>
+
+<script>
+const API="https://itihadtownuc2-problams.iftikhar-iur1.workers.dev";
+let adminToken="";
+
+async function login(){
+const t=document.getElementById("token").value.trim();
+if(!t){message("loginMsg","ٹوکن درج کریں");return;}
+adminToken=t;
+try{
+const r=await fetch(API+"/api/admin/complaints",{
+headers:{Authorization:"Bearer "+adminToken}
+});
+const d=await r.json();
+if(!r.ok)throw new Error(d.error||"لاگ اِن ناکام");
+document.getElementById("login").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+document.getElementById("logout").classList.remove("hidden");
+render(d.complaints||[]);
+}catch(e){
+adminToken="";
+message("loginMsg","لاگ اِن ناکام: "+e.message);
+}
+}
+
+async function loadComplaints(){
+const box=document.getElementById("complaints");
+box.textContent="شکایات لوڈ ہو رہی ہیں...";
+try{
+const s=document.getElementById("filter").value;
+const r=await fetch(API+"/api/admin/complaints"+(s?"?status="+encodeURIComponent(s):""),{
+headers:{Authorization:"Bearer "+adminToken}
+});
+const d=await r.json();
+if(!r.ok)throw new Error(d.error||"ریکارڈ نہیں ملا");
+render(d.complaints||[]);
+}catch(e){box.textContent="خرابی: "+e.message;}
+}
+
+function render(items){
+const box=document.getElementById("complaints");
+box.replaceChildren();
+if(!items.length){box.textContent="ابھی کوئی شکایت موجود نہیں۔";return;}
+const labels={pending:"زیرِ انتظار",in_progress:"کارروائی جاری",resolved:"حل ہوگئی",rejected:"مسترد"};
+items.forEach(c=>{
+const card=document.createElement("div");
+card.className="item";
+const lines=[
+"ٹریکنگ نمبر: "+c.tracking_code,
+"قسم: "+c.category,
+"مسئلہ: "+c.issue_type,
+"علاقہ: "+c.neighborhood,
+"پتہ: "+(c.street_address||"درج نہیں"),
+"تفصیل: "+c.description,
+"نام: "+c.reporter_name,
+"رابطہ: "+c.contact_phone,
+"اسٹیٹس: "+(labels[c.status]||c.status),
+"تاریخ: "+c.created_at
+];
+const p=document.createElement("p");
+p.textContent=lines.join("\n");
+card.appendChild(p);
+const b=document.createElement("button");
+b.textContent="اس شکایت پر کارروائی کریں";
+b.onclick=()=>openUpdate(c.tracking_code,c.status);
+card.appendChild(b);
+box.appendChild(card);
+});
+}
+
+function openUpdate(code,status){
+document.getElementById("code").value=code;
+document.getElementById("status").value=status;
+document.getElementById("authority").value="";
+document.getElementById("reference").value="";
+document.getElementById("note").value="";
+document.getElementById("public").checked=true;
+document.getElementById("updateBox").classList.remove("hidden");
+document.getElementById("updateMsg").classList.add("hidden");
+document.getElementById("updateBox").scrollIntoView({behavior:"smooth"});
+}
+
+async function saveUpdate(){
+const data={
+tracking_code:document.getElementById("code").value,
+status:document.getElementById("status").value,
+authority_name:document.getElementById("authority").value,
+reference_number:document.getElementById("reference").value,
+update_note:document.getElementById("note").value,
+is_public:document.getElementById("public").checked
+};
+if(!data.update_note.trim()){message("updateMsg","کارروائی کی تفصیل ضرور لکھیں");return;}
+try{
+const r=await fetch(API+"/api/admin/update",{
+method:"POST",
+headers:{
+"Content-Type":"application/json",
+Authorization:"Bearer "+adminToken
+},
+body:JSON.stringify(data)
+});
+const d=await r.json();
+if(!r.ok)throw new Error(d.error||"اپ ڈیٹ ناکام");
+message("updateMsg","اپ ڈیٹ کامیابی سے محفوظ ہوگئی۔");
+loadComplaints();
+}catch(e){message("updateMsg","خرابی: "+e.message);}
+}
+
+function message(id,text){
+const el=document.getElementById(id);
+el.textContent=text;
+el.classList.remove("hidden");
+}
+function logout(){
+adminToken="";
+document.getElementById("token").value="";
+document.getElementById("login").classList.remove("hidden");
+document.getElementById("dashboard").classList.add("hidden");
+document.getElementById("updateBox").classList.add("hidden");
+document.getElementById("logout").classList.add("hidden");
+}
+</script>
+</body>
+</html>
