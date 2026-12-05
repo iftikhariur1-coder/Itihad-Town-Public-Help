@@ -1,0 +1,560 @@
+
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#075e54">
+  <meta name="description" content="اتحاد ٹاؤن UC2 عوامی مسائل اور شکایات کا نظام">
+  <title>اتحاد ٹاؤن عوامی مدد</title>
+
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f5f3;
+      color: #17352e;
+      line-height: 1.7;
+    }
+
+    header {
+      background: linear-gradient(135deg, #064e3b, #087e59);
+      color: white;
+      text-align: center;
+      padding: 25px 15px;
+      border-bottom: 5px solid #eab308;
+    }
+
+    .logo {
+      width: 105px;
+      height: 105px;
+      object-fit: contain;
+      background: white;
+      border-radius: 22px;
+      padding: 5px;
+      margin-bottom: 8px;
+    }
+
+    header h1 {
+      margin: 5px 0;
+      font-size: 25px;
+    }
+
+    header p { margin: 4px 0; }
+
+    .container {
+      max-width: 650px;
+      margin: 18px auto;
+      padding: 0 12px;
+    }
+
+    .intro {
+      background: white;
+      padding: 16px;
+      border-radius: 14px;
+      text-align: center;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 8px #0000000c;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 15px;
+    }
+
+    .tab {
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 5px;
+      background: #dce9e3;
+      color: #075e54;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .tab.active {
+      background: #075e54;
+      color: white;
+    }
+
+    .panel {
+      display: none;
+      background: white;
+      padding: 18px;
+      border-radius: 14px;
+      box-shadow: 0 2px 10px #0000000c;
+    }
+
+    .panel.active { display: block; }
+
+    h2 {
+      color: #075e54;
+      margin-top: 0;
+      font-size: 21px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin: 12px 0 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cbd5d1;
+      border-radius: 9px;
+      font-size: 16px;
+      background: #fff;
+      color: #17352e;
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    button.main {
+      width: 100%;
+      margin-top: 16px;
+      padding: 13px;
+      border: 0;
+      border-radius: 10px;
+      background: #087e59;
+      color: white;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button.main:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    .message {
+      display: none;
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 9px;
+      overflow-wrap: anywhere;
+    }
+
+    .success {
+      display: block;
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .error {
+      display: block;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .result {
+      display: none;
+      margin-top: 15px;
+      padding: 15px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      overflow-wrap: anywhere;
+    }
+
+    .result p { margin: 6px 0; }
+
+    .tracking-code {
+      display: inline-block;
+      direction: ltr;
+      font-weight: bold;
+      color: #075e54;
+      background: #dcfce7;
+      padding: 5px 9px;
+      border-radius: 6px;
+    }
+
+    .update {
+      background: white;
+      padding: 10px;
+      margin-top: 9px;
+      border-radius: 8px;
+      border-right: 4px solid #087e59;
+    }
+
+    .small-note {
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    footer {
+      text-align: center;
+      padding: 22px 12px;
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    @media (max-width: 380px) {
+      .tab { font-size: 12px; }
+      header h1 { font-size: 21px; }
+      .panel { padding: 13px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <img class="logo" src="/icon-192.png" alt="اتحاد ٹاؤن عوامی مدد">
+  <h1>اتحاد ٹاؤن عوامی مدد</h1>
+  <p>UC2 — عوامی مسائل اور شکایات کا نظام</p>
+  <p>آپ کے مسائل — ہماری مشترکہ آواز</p>
+</header>
+
+<main class="container">
+
+  <div class="intro">
+    <strong>اتحاد ٹاؤن کے رہائشی اپنے علاقے کے مسائل یہاں درج کریں۔</strong>
+    <div class="small-note">
+      بجلی، گیس، پانی اور دیگر عوامی مسائل کی شکایت درج کریں اور اس کی پیش رفت معلوم کریں۔
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="new">نئی شکایت</button>
+    <button class="tab" data-tab="track">شکایت ٹریک کریں</button>
+    <button class="tab" data-tab="confirm">تصدیق کریں</button>
+  </div>
+
+  <!-- نئی شکایت -->
+  <section class="panel active" id="new">
+    <h2>نئی شکایت درج کریں</h2>
+
+    <form id="complaintForm">
+
+      <label for="category">محکمے کا انتخاب</label>
+      <select id="category" required>
+        <option value="">منتخب کریں</option>
+        <option value="electricity">بجلی</option>
+        <option value="gas">گیس</option>
+        <option value="water">پانی</option>
+        <option value="other">دیگر عوامی مسئلہ</option>
+      </select>
+
+      <label for="issue_type">مسئلے کی نوعیت</label>
+      <input id="issue_type" required placeholder="مثلاً گیس لوڈشیڈنگ، بجلی بند">
+
+      <label for="neighborhood">علاقہ / محلہ</label>
+      <input id="neighborhood" required placeholder="اپنے محلے کا نام لکھیں">
+
+      <label for="street_address">گلی یا مکمل مقام</label>
+      <input id="street_address" placeholder="گلی نمبر یا قریبی مقام">
+
+      <label for="description">مسئلے کی تفصیل</label>
+      <textarea id="description" required placeholder="مسئلے کی مکمل تفصیل لکھیں"></textarea>
+
+      <label for="reporter_name">آپ کا نام</label>
+      <input id="reporter_name" placeholder="نام درج کریں">
+
+      <label for="contact_phone">رابطہ نمبر</label>
+      <input id="contact_phone" type="tel" placeholder="03XXXXXXXXX">
+
+      <p class="small-note">
+        آپ کی فراہم کردہ معلومات شکایت کے انتظام کے لیے استعمال ہوں گی۔
+        رابطہ نمبر عوامی ٹریکنگ صفحے پر ظاہر نہیں کیا جائے گا۔
+      </p>
+
+      <button class="main" type="submit" id="submitBtn">
+        شکایت جمع کریں
+      </button>
+    </form>
+
+    <div id="submitMessage" class="message" role="status"></div>
+  </section>
+
+  <!-- شکایت ٹریک کریں -->
+  <section class="panel" id="track">
+    <h2>اپنی شکایت کا اسٹیٹس معلوم کریں</h2>
+
+    <label for="trackingInput">ٹریکنگ نمبر</label>
+    <input id="trackingInput" placeholder="مثلاً IT-XXXXXXXXXXXX" dir="ltr">
+
+    <button class="main" id="trackBtn" type="button">
+      شکایت تلاش کریں
+    </button>
+
+    <div id="trackMessage" class="message" role="status"></div>
+    <div id="trackResult" class="result"></div>
+  </section>
+
+  <!-- تصدیق -->
+  <section class="panel" id="confirm">
+    <h2>شکایت کی تصدیق کریں</h2>
+
+    <p>
+      اگر آپ کے علاقے میں بھی یہی مسئلہ موجود ہے تو ٹریکنگ نمبر درج کرکے
+      شکایت کی تصدیق کریں۔
+    </p>
+
+    <label for="confirmInput">ٹریکنگ نمبر</label>
+    <input id="confirmInput" placeholder="ٹریکنگ نمبر درج کریں" dir="ltr">
+
+    <button class="main" id="confirmBtn" type="button">
+      تصدیق جمع کریں
+    </button>
+
+    <div id="confirmMessage" class="message" role="status"></div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>اتحاد ٹاؤن UC2</strong><br>
+  مل کر بنائیں بہتر اتحاد ٹاؤن
+</footer>
+
+<script>
+  const API = "https://itihadtownuc2-problams.iftikhar-iur1.workers.dev";
+
+  // Tabs
+  document.querySelectorAll(".tab").forEach(button => {
+    button.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+
+      button.classList.add("active");
+      document.getElementById(button.dataset.tab).classList.add("active");
+    });
+  });
+
+  function showMessage(element, message, type) {
+    element.className = "message " + type;
+    element.textContent = message;
+  }
+
+  function statusUrdu(status) {
+    const values = {
+      pending: "زیرِ انتظار",
+      in_progress: "زیرِ کارروائی",
+      resolved: "حل ہو چکا",
+      rejected: "مسترد"
+    };
+    return values[status] || status || "معلوم نہیں";
+  }
+
+  // Submit complaint
+  document.getElementById("complaintForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const btn = document.getElementById("submitBtn");
+    const msg = document.getElementById("submitMessage");
+
+    const payload = {
+      category: document.getElementById("category").value,
+      issue_type: document.getElementById("issue_type").value.trim(),
+      neighborhood: document.getElementById("neighborhood").value.trim(),
+      street_address: document.getElementById("street_address").value.trim(),
+      description: document.getElementById("description").value.trim(),
+      reporter_name: document.getElementById("reporter_name").value.trim(),
+      contact_phone: document.getElementById("contact_phone").value.trim()
+    };
+
+    btn.disabled = true;
+    btn.textContent = "جمع ہو رہی ہے...";
+
+    try {
+      const response = await fetch(API + "/api/complaints", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || data.success === false) {
+        throw new Error(data.message || data.error || "شکایت جمع نہیں ہو سکی۔");
+      }
+
+      const code = data.tracking_code || data.trackingCode || data.complaint?.tracking_code;
+
+      showMessage(
+        msg,
+        code
+          ? "آپ کی شکایت کامیابی سے درج ہوگئی۔ آپ کا ٹریکنگ نمبر: " + code
+          : (data.message || "آپ کی شکایت کامیابی سے درج ہوگئی۔"),
+        "success"
+      );
+
+      event.target.reset();
+
+    } catch (error) {
+      showMessage(msg, error.message || "انٹرنیٹ یا سرور کا مسئلہ ہے۔ دوبارہ کوشش کریں۔", "error");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "شکایت جمع کریں";
+    }
+  });
+
+  // Track complaint
+  document.getElementById("trackBtn").addEventListener("click", async () => {
+    const code = document.getElementById("trackingInput").value.trim();
+    const msg = document.getElementById("trackMessage");
+    const result = document.getElementById("trackResult");
+    const btn = document.getElementById("trackBtn");
+
+    result.style.display = "none";
+
+    if (!code) {
+      showMessage(msg, "براہ کرم ٹریکنگ نمبر درج کریں۔", "error");
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "تلاش جاری ہے...";
+
+    try {
+      const response = await fetch(API + "/api/track/" + encodeURIComponent(code));
+      const data = await response.json();
+
+      if (!response.ok || data.success === false) {
+        throw new Error(data.message || data.error || "شکایت نہیں ملی۔");
+      }
+
+      const c = data.complaint || data;
+      const updates = c.updates || data.updates || [];
+
+      result.replaceChildren();
+
+      const heading = document.createElement("h3");
+      heading.textContent = "شکایت کی تفصیلات";
+      result.appendChild(heading);
+
+      function addLine(label, value) {
+        const p = document.createElement("p");
+        const strong = document.createElement("strong");
+        strong.textContent = label + ": ";
+        p.appendChild(strong);
+        p.appendChild(document.createTextNode(value || "درج نہیں"));
+        result.appendChild(p);
+      }
+
+      addLine("ٹریکنگ نمبر", c.tracking_code || code);
+      addLine("محکمہ", c.category);
+      addLine("مسئلہ", c.issue_type);
+      addLine("علاقہ", c.neighborhood);
+      addLine("تفصیل", c.description);
+      addLine("اسٹیٹس", statusUrdu(c.status));
+      addLine("تصدیقات", String(c.confirmations_count ?? c.confirmations ?? 0));
+
+      const updateHeading = document.createElement("h3");
+      updateHeading.textContent = "شکایت کی تازہ اپ ڈیٹس";
+      result.appendChild(updateHeading);
+
+      if (Array.isArray(updates) && updates.length) {
+        updates.forEach(update => {
+          const div = document.createElement("div");
+          div.className = "update";
+
+          const p1 = document.createElement("p");
+          p1.textContent = "اسٹیٹس: " + statusUrdu(update.status);
+          div.appendChild(p1);
+
+          if (update.authority_name) {
+            const p2 = document.createElement("p");
+            p2.textContent = "ادارہ: " + update.authority_name;
+            div.appendChild(p2);
+          }
+
+          if (update.update_note) {
+            const p3 = document.createElement("p");
+            p3.textContent = update.update_note;
+            div.appendChild(p3);
+          }
+
+          if (update.created_at) {
+            const p4 = document.createElement("p");
+            p4.className = "small-note";
+            p4.textContent = update.created_at;
+            div.appendChild(p4);
+          }
+
+          result.appendChild(div);
+        });
+      } else {
+        const p = document.createElement("p");
+        p.textContent = "ابھی کوئی نئی اپ ڈیٹ موجود نہیں۔";
+        result.appendChild(p);
+      }
+
+      result.style.display = "block";
+      showMessage(msg, "شکایت کا ریکارڈ مل گیا۔", "success");
+
+    } catch (error) {
+      showMessage(msg, error.message || "شکایت تلاش نہیں ہو سکی۔", "error");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "شکایت تلاش کریں";
+    }
+  });
+
+  // Confirm complaint
+  document.getElementById("confirmBtn").addEventListener("click", async () => {
+    const code = document.getElementById("confirmInput").value.trim();
+    const msg = document.getElementById("confirmMessage");
+    const btn = document.getElementById("confirmBtn");
+
+    if (!code) {
+      showMessage(msg, "براہ کرم ٹریکنگ نمبر درج کریں۔", "error");
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "تصدیق جاری ہے...";
+
+    try {
+      const response = await fetch(API + "/api/confirm", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          tracking_code: code,
+          confirmation_type: "same_issue"
+        })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || data.success === false) {
+        throw new Error(data.message || data.error || "تصدیق جمع نہیں ہو سکی۔");
+      }
+
+      showMessage(msg, data.message || "آپ کی تصدیق کامیابی سے جمع ہوگئی۔", "success");
+      document.getElementById("confirmInput").value = "";
+
+    } catch (error) {
+      showMessage(msg, error.message || "تصدیق جمع نہیں ہو سکی۔", "error");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "تصدیق جمع کریں";
+    }
+  });
+
+  // Register PWA service worker
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/service-worker.js")
+        .catch(error => console.error("Service Worker Error:", error));
+    });
+  }
+</script>
+
+</body>
+</html>
