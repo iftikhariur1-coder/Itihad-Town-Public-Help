@@ -1,12 +1,13 @@
 
-const CACHE_NAME = "itihad-town-v1";
+const CACHE_NAME = "itihad-town-v2";
 
 const FILES_TO_CACHE = [
   "/",
   "/index.html",
   "/manifest.webmanifest",
   "/icon-192.png",
-  "/icon-512.png"
+  "/icon-512.png",
+  "/logo.png"
 ];
 
 self.addEventListener("install", event => {
